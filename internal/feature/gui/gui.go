@@ -17,6 +17,7 @@ import (
 	"github.com/ygelfand/libcountertop/pkg/display/dawnview"
 	"github.com/ygelfand/libcountertop/pkg/display/doorbellview"
 	"github.com/ygelfand/libcountertop/pkg/display/homealarmview"
+	"github.com/ygelfand/libcountertop/pkg/display/jellyfinapp"
 	"github.com/ygelfand/libcountertop/pkg/display/mirror"
 	"github.com/ygelfand/libcountertop/pkg/display/musicapp"
 	"github.com/ygelfand/libcountertop/pkg/display/photosview"
@@ -68,6 +69,7 @@ import (
 	"github.com/ygelfand/LANovo/internal/feature/homeassistant"
 	"github.com/ygelfand/LANovo/internal/feature/homecontrol"
 	"github.com/ygelfand/LANovo/internal/feature/idle"
+	featurejellyfin "github.com/ygelfand/LANovo/internal/feature/jellyfin"
 	"github.com/ygelfand/LANovo/internal/feature/lock"
 	"github.com/ygelfand/LANovo/internal/feature/lovelace"
 	"github.com/ygelfand/LANovo/internal/feature/media"
@@ -225,6 +227,13 @@ var Get = sync.OnceValue(func() *screens.App {
 		Redraw: func() { featureshell.Get().Redraw() },
 	})
 	apps.Get().Add(movies.App())
+	films := jellyfinapp.New(jellyfinapp.Options{
+		UI:       look,
+		Shell:    featureshell.Get(),
+		Jellyfin: featurejellyfin.Get(),
+		Redraw:   func() { featureshell.Get().Redraw() },
+	})
+	apps.Get().Add(films.App())
 	yt := youTube(look)
 	apps.Get().Add(yt.App())
 	sky := radarview.New(radarview.Options{
@@ -393,6 +402,7 @@ var Get = sync.OnceValue(func() *screens.App {
 			tv.Screen,
 			kitchen.Screen,
 			movies.Screen,
+			films.Screen,
 			yt.Screen,
 			sky.Screen,
 			cameras.Get().Screen,
