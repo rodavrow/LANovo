@@ -52,6 +52,7 @@ var (
 	JellyfinSection        = sections.Jellyfin
 	TwitchSection          = sections.Twitch
 	WebAppSection          = sections.WebApp
+	StreamHubSection       = sections.StreamHub
 
 	LiftSection = storage.Bind(
 		func() *storage.Store[Config] { return store().Store },

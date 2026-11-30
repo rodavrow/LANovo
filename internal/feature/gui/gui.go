@@ -28,6 +28,7 @@ import (
 	sharedsettings "github.com/ygelfand/libcountertop/pkg/display/settings"
 	"github.com/ygelfand/libcountertop/pkg/display/shell"
 	"github.com/ygelfand/libcountertop/pkg/display/shopping"
+	"github.com/ygelfand/libcountertop/pkg/display/streamhubapp"
 	"github.com/ygelfand/libcountertop/pkg/display/syncview"
 	"github.com/ygelfand/libcountertop/pkg/display/thermostatview"
 	"github.com/ygelfand/libcountertop/pkg/display/timerapp"
@@ -90,6 +91,7 @@ import (
 	"github.com/ygelfand/LANovo/internal/feature/sensors"
 	"github.com/ygelfand/LANovo/internal/feature/settings"
 	featureshell "github.com/ygelfand/LANovo/internal/feature/shell"
+	featurestreamhub "github.com/ygelfand/LANovo/internal/feature/streamhub"
 	"github.com/ygelfand/LANovo/internal/feature/tessera"
 	"github.com/ygelfand/LANovo/internal/feature/thermostat"
 	"github.com/ygelfand/LANovo/internal/feature/timer"
@@ -246,6 +248,14 @@ var Get = sync.OnceValue(func() *screens.App {
 	})
 	apps.Get().Add(twitchApp.App())
 	apps.Get().Add(featurewebapp.Get().App())
+	streamHubApp := streamhubapp.New(streamhubapp.Options{
+		UI:        look,
+		Shell:     featureshell.Get(),
+		StreamHub: featurestreamhub.Get(),
+		Clock24:   func() bool { return config.Get().Screen.Hours == schema.TwentyFourHour },
+		Redraw:    func() { featureshell.Get().Redraw() },
+	})
+	apps.Get().Add(streamHubApp.App())
 	yt := youTube(look)
 	apps.Get().Add(yt.App())
 	sky := radarview.New(radarview.Options{
@@ -407,6 +417,7 @@ var Get = sync.OnceValue(func() *screens.App {
 
 		VideoLayers: []func(w *gogui.Window, vw, vh int, shown bool) gogui.View{
 			twitchApp.VideoLayer,
+			streamHubApp.VideoLayer,
 		},
 		Views: append([]func(shell.View) *screens.Screen{
 			calls.Screen,
@@ -424,6 +435,7 @@ var Get = sync.OnceValue(func() *screens.App {
 			jellyfinApp.Screen,
 			twitchApp.Screen,
 			featurewebapp.Get().Screen,
+			streamHubApp.Screen,
 			yt.Screen,
 			sky.Screen,
 			cameras.Get().Screen,
