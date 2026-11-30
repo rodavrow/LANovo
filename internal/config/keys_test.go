@@ -76,6 +76,7 @@ func TestSavedKeysKeepTheirLayout(t *testing.T) {
 		"mealie",
 		"twitch",
 		"voice",
+		"streamhub",
 		"web_app",
 	}
 	slices.Sort(want)

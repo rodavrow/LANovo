@@ -9,6 +9,7 @@ import (
 	sharedrecipes "github.com/ygelfand/libcountertop/pkg/display/recipes"
 	sharedsettings "github.com/ygelfand/libcountertop/pkg/display/settings"
 	sharedshell "github.com/ygelfand/libcountertop/pkg/display/shell"
+	"github.com/ygelfand/libcountertop/pkg/display/streamhubapp"
 	"github.com/ygelfand/libcountertop/pkg/display/twitchapp"
 	sharedvisual "github.com/ygelfand/libcountertop/pkg/display/visual"
 	"github.com/ygelfand/libcountertop/pkg/say"
@@ -31,6 +32,7 @@ import (
 	"github.com/ygelfand/LANovo/internal/feature/sendspin"
 	"github.com/ygelfand/LANovo/internal/feature/sensors"
 	"github.com/ygelfand/LANovo/internal/feature/shell"
+	"github.com/ygelfand/LANovo/internal/feature/streamhub"
 	"github.com/ygelfand/LANovo/internal/feature/triggers"
 	"github.com/ygelfand/LANovo/internal/feature/twitch"
 	"github.com/ygelfand/LANovo/internal/feature/visuals"
@@ -194,6 +196,12 @@ func featuresPage() *sharedshell.Page {
 			{
 				Key:  "features.webapp",
 				Page: func() sharedshell.View { return webapp.Get().Page() },
+			},
+			{
+				Key: "features.streamhub",
+				Page: func() sharedshell.View {
+					return streamhubapp.SettingsPage(streamhub.Get())
+				},
 			},
 		}
 	}, shell.Get().Push)
