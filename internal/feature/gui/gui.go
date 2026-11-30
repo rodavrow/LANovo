@@ -99,6 +99,7 @@ import (
 	"github.com/ygelfand/LANovo/internal/feature/volume"
 	"github.com/ygelfand/LANovo/internal/feature/weather"
 	"github.com/ygelfand/LANovo/internal/feature/web"
+	featurewebapp "github.com/ygelfand/LANovo/internal/feature/webapp"
 	"github.com/ygelfand/LANovo/internal/hardware/display"
 	hwtouch "github.com/ygelfand/LANovo/internal/hardware/touch"
 	wakelib "github.com/ygelfand/LANovo/internal/lib/wake"
@@ -234,6 +235,7 @@ var Get = sync.OnceValue(func() *screens.App {
 		Redraw:   func() { featureshell.Get().Redraw() },
 	})
 	apps.Get().Add(films.App())
+	apps.Get().Add(featurewebapp.Get().App())
 	yt := youTube(look)
 	apps.Get().Add(yt.App())
 	sky := radarview.New(radarview.Options{
@@ -403,6 +405,7 @@ var Get = sync.OnceValue(func() *screens.App {
 			kitchen.Screen,
 			movies.Screen,
 			films.Screen,
+			featurewebapp.Get().Screen,
 			yt.Screen,
 			sky.Screen,
 			cameras.Get().Screen,
