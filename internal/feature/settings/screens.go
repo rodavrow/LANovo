@@ -9,6 +9,7 @@ import (
 	sharedrecipes "github.com/ygelfand/libcountertop/pkg/display/recipes"
 	sharedsettings "github.com/ygelfand/libcountertop/pkg/display/settings"
 	sharedshell "github.com/ygelfand/libcountertop/pkg/display/shell"
+	"github.com/ygelfand/libcountertop/pkg/display/twitchapp"
 	sharedvisual "github.com/ygelfand/libcountertop/pkg/display/visual"
 	"github.com/ygelfand/libcountertop/pkg/say"
 
@@ -31,6 +32,7 @@ import (
 	"github.com/ygelfand/LANovo/internal/feature/sensors"
 	"github.com/ygelfand/LANovo/internal/feature/shell"
 	"github.com/ygelfand/LANovo/internal/feature/triggers"
+	"github.com/ygelfand/LANovo/internal/feature/twitch"
 	"github.com/ygelfand/LANovo/internal/feature/visuals"
 	"github.com/ygelfand/LANovo/internal/feature/volume"
 	"github.com/ygelfand/LANovo/internal/hardware/wifi"
@@ -174,6 +176,12 @@ func featuresPage() *sharedshell.Page {
 				Key: "features.plex",
 				Page: func() sharedshell.View {
 					return plexapp.SettingsPage(plex.Get(), shell.Get())
+				},
+			},
+			{
+				Key: "features.twitch",
+				Page: func() sharedshell.View {
+					return twitchapp.SettingsPage(twitch.Get(), shell.Get())
 				},
 			},
 			{

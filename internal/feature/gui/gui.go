@@ -30,8 +30,10 @@ import (
 	"github.com/ygelfand/libcountertop/pkg/display/shopping"
 	"github.com/ygelfand/libcountertop/pkg/display/syncview"
 	"github.com/ygelfand/libcountertop/pkg/display/thermostatview"
+	"github.com/ygelfand/libcountertop/pkg/display/timerapp"
 	"github.com/ygelfand/libcountertop/pkg/display/tuner"
 	"github.com/ygelfand/libcountertop/pkg/display/tvapp"
+	"github.com/ygelfand/libcountertop/pkg/display/twitchapp"
 	"github.com/ygelfand/libcountertop/pkg/display/widgets"
 	"github.com/ygelfand/libcountertop/pkg/fetch"
 	"github.com/ygelfand/libcountertop/pkg/homeassistant/musicassistant"
@@ -93,6 +95,7 @@ import (
 	"github.com/ygelfand/LANovo/internal/feature/timer"
 	"github.com/ygelfand/LANovo/internal/feature/todo"
 	featuretv "github.com/ygelfand/LANovo/internal/feature/tv"
+	featuretwitch "github.com/ygelfand/LANovo/internal/feature/twitch"
 	"github.com/ygelfand/LANovo/internal/feature/visuals"
 	"github.com/ygelfand/LANovo/internal/feature/voicematch"
 	"github.com/ygelfand/LANovo/internal/feature/voicematch/panel"
@@ -228,13 +231,20 @@ var Get = sync.OnceValue(func() *screens.App {
 		Redraw: func() { featureshell.Get().Redraw() },
 	})
 	apps.Get().Add(movies.App())
-	films := jellyfinapp.New(jellyfinapp.Options{
+	jellyfinApp := jellyfinapp.New(jellyfinapp.Options{
 		UI:       look,
 		Shell:    featureshell.Get(),
 		Jellyfin: featurejellyfin.Get(),
 		Redraw:   func() { featureshell.Get().Redraw() },
 	})
-	apps.Get().Add(films.App())
+	apps.Get().Add(jellyfinApp.App())
+	twitchApp := twitchapp.New(twitchapp.Options{
+		UI:     look,
+		Shell:  featureshell.Get(),
+		Twitch: featuretwitch.Get(),
+		Redraw: func() { featureshell.Get().Redraw() },
+	})
+	apps.Get().Add(twitchApp.App())
 	apps.Get().Add(featurewebapp.Get().App())
 	yt := youTube(look)
 	apps.Get().Add(yt.App())
@@ -257,6 +267,10 @@ var Get = sync.OnceValue(func() *screens.App {
 		Tones:  alerts.Get().Tones,
 	})
 	apps.Get().Add(wake.App())
+	timers := timerapp.New(
+		timerapp.Options{UI: look, Shell: featureshell.Get(), Timers: timer.Get()},
+	)
+	apps.Get().Add(timers.App())
 	light := dawnview.NewLight(
 		featureshell.Get(),
 		alarm.Get(),
@@ -391,6 +405,9 @@ var Get = sync.OnceValue(func() *screens.App {
 			screens.On(&avatar.Get().HeldChanged),
 		},
 
+		VideoLayers: []func(w *gogui.Window, vw, vh int, shown bool) gogui.View{
+			twitchApp.VideoLayer,
+		},
 		Views: append([]func(shell.View) *screens.Screen{
 			calls.Screen,
 			syncs.Screen,
@@ -404,7 +421,8 @@ var Get = sync.OnceValue(func() *screens.App {
 			tv.Screen,
 			kitchen.Screen,
 			movies.Screen,
-			films.Screen,
+			jellyfinApp.Screen,
+			twitchApp.Screen,
 			featurewebapp.Get().Screen,
 			yt.Screen,
 			sky.Screen,
@@ -412,6 +430,7 @@ var Get = sync.OnceValue(func() *screens.App {
 			doorbell.View().Screen,
 			photosApp.Screen,
 			alarmPanel.Screen,
+			timers.Screen,
 			climate.Screen,
 			apps.Get().Screens(look),
 		}, mirrors...),

@@ -50,6 +50,7 @@ var (
 	YouTubeAccountsSection = sections.YouTubeAccounts
 	PlexSection            = sections.Plex
 	JellyfinSection        = sections.Jellyfin
+	TwitchSection          = sections.Twitch
 	WebAppSection          = sections.WebApp
 
 	LiftSection = storage.Bind(
