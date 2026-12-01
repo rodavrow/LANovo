@@ -112,7 +112,7 @@ require (
 	github.com/ulikunitz/xz v0.5.17 // indirect
 	github.com/wlynxg/anet v0.0.5 // indirect
 	github.com/xo/terminfo v0.0.0-20220910002029-abceb7e1c41e // indirect
-	github.com/ygelfand/plexgo v0.31.6 // indirect
+	github.com/ygelfand/plexgo v0.31.7 // indirect
 	github.com/ygelfand/reolinkproxy v0.0.0-20261026000641-3a2fddcfed4f // indirect
 	github.com/yuin/goldmark v1.8.7 // indirect
 	github.com/yuin/goldmark-emoji v1.0.6 // indirect
@@ -131,4 +131,4 @@ require (
 	rsc.io/qr v0.2.0 // indirect
 )
 
-replace github.com/ygelfand/libcountertop => github.com/rodavrow/libcountertop v0.0.0-20261201160351-8576bbe0c2d5
+replace github.com/ygelfand/libcountertop => github.com/rodavrow/libcountertop v0.0.0-20261201161509-c3b7394cbfdc
