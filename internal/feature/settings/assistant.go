@@ -49,8 +49,9 @@ func assistantPages() *sharedsettings.AssistantPages {
 			Shell:      shell.Get(),
 			VoiceMatch: panel.Get().Page,
 
-			Announcements: announcements.Get(),
-			Captions:      captions.Get(),
+			Announcements:      announcements.Get(),
+			AnnouncementAvatar: announcements.Get().AvatarSwitch(),
+			Captions:           captions.Get(),
 		},
 	)
 }
