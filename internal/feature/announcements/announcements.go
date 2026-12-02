@@ -22,6 +22,9 @@ var Get = sync.OnceValue(func() *sharedannouncements.Announcements {
 		Slots: wakeword.Slots,
 		Read:  func() bool { return config.Get().Wake.AnimateAnnouncements },
 		Save:  func(on bool) error { return config.Set().Announcements().Animate(on) },
+		// Off by default: announcements play on the speaker and leave the avatar alone.
+		ReadAvatar: func() bool { return config.Get().Wake.AvatarAnnouncements },
+		SaveAvatar: func(on bool) error { return config.Set().Announcements().Avatar(on) },
 		// Opening the avatar early hides the second LiveTalking needs to start.
 		Chosen: func(slot int, on bool) { avatar.Get().Chosen(slot, on) },
 	})
