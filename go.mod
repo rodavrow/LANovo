@@ -10,7 +10,7 @@ require (
 	github.com/go-gui-org/go-gui v0.100.0
 	github.com/spf13/cobra v1.10.2
 	github.com/ygelfand/go-esphome-device v0.0.22
-	github.com/ygelfand/libcountertop v0.1.1-0.20261130203012-18bc39f3584b
+	github.com/ygelfand/libcountertop v0.1.1-0.20261202025046-6be82ea620ca
 	golang.org/x/exp/shiny v0.0.0-20260908205506-85c1c2202aba
 )
 
@@ -131,4 +131,4 @@ require (
 	rsc.io/qr v0.2.0 // indirect
 )
 
-replace github.com/ygelfand/libcountertop => github.com/rodavrow/libcountertop v0.0.0-20261202223842-cc715300ea7f
+replace github.com/ygelfand/libcountertop => github.com/rodavrow/libcountertop v0.0.0-20261202224417-96f07a264aed
