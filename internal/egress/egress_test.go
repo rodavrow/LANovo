@@ -186,15 +186,32 @@ type call struct {
 type fakeRunner struct {
 	calls []call
 	fail  map[string]error
+	// failIf fails a call by what it carries, such as a restore whose rules the kernel lacks.
+	failIf func(call) error
 }
 
 func (f *fakeRunner) Run(name string, stdin string, args ...string) error {
 	joined := strings.Join(args, " ")
-	f.calls = append(f.calls, call{name, joined, stdin})
+	c := call{name, joined, stdin}
+	f.calls = append(f.calls, c)
 	if err, ok := f.fail[name+" "+joined]; ok {
 		return err
 	}
+	if f.failIf != nil {
+		return f.failIf(c)
+	}
 	return nil
+}
+
+// restores returns the rules each restore was given, in order.
+func (f *fakeRunner) restores(name string) []string {
+	var out []string
+	for _, c := range f.calls {
+		if c.name == name {
+			out = append(out, c.stdin)
+		}
+	}
+	return out
 }
 
 func (f *fakeRunner) ran(name, args string) bool {
@@ -236,6 +253,67 @@ func TestApplyDoesNotHookWhenTheRulesFailToLoad(t *testing.T) {
 	}
 	if r.ran("iptables", "-w -I OUTPUT 1 -j lanovo_egress") {
 		t.Errorf("Apply hooked OUTPUT to a chain that did not load: %+v", r.calls)
+	}
+}
+
+// A kernel built without the LOG target (the Smart Clock's) refuses the whole restore. The block
+// must still load, without the log rule, rather than leave the display open.
+func TestRegressionApplyLoadsTheBlockWithoutLoggingWhenTheKernelHasNoLogTarget(t *testing.T) {
+	r := &fakeRunner{
+		fail: map[string]error{
+			"iptables -w -C OUTPUT -j lanovo_egress":  errors.New("no such rule"),
+			"ip6tables -w -C OUTPUT -j lanovo_egress": errors.New("no such rule"),
+		},
+		failIf: func(c call) error {
+			if strings.HasSuffix(c.name, "-restore") && strings.Contains(c.stdin, "-j LOG") {
+				return errors.New("line 13 failed")
+			}
+			return nil
+		},
+	}
+	c := Config{Enabled: true, LogPerMinute: 6}
+	if err := Apply(r, c, nil); err != nil {
+		t.Fatalf("Apply = %v, want the block loaded without logging", err)
+	}
+	for _, f := range []Family{V4, V6} {
+		tried := r.restores(f.iptables() + "-restore")
+		if len(tried) != 2 || strings.Contains(tried[1], "-j LOG") {
+			t.Errorf("%s: restores = %q, want one with logging then one without", f.iptables(), tried)
+		}
+		if !r.ran(f.iptables(), "-w -I OUTPUT 1 -j lanovo_egress") {
+			t.Errorf("%s: OUTPUT not hooked: %+v", f.iptables(), r.calls)
+		}
+	}
+}
+
+func TestApplyReportsBothErrorsWhenTheBlockFailsEvenWithoutLogging(t *testing.T) {
+	r := &fakeRunner{failIf: func(c call) error {
+		if c.name == "iptables-restore" {
+			return errors.New("bad rule")
+		}
+		return nil
+	}}
+	err := Apply(r, Config{Enabled: true, LogPerMinute: 6}, nil)
+	if err == nil {
+		t.Fatal("Apply = nil, want the restore error")
+	}
+	if got := len(r.restores("iptables-restore")); got != 2 {
+		t.Errorf("iptables-restore ran %d times, want 2", got)
+	}
+	if r.ran("iptables", "-w -I OUTPUT 1 -j lanovo_egress") {
+		t.Errorf("Apply hooked OUTPUT to a chain that did not load: %+v", r.calls)
+	}
+}
+
+func TestApplyDoesNotRetryWhenLoggingIsOff(t *testing.T) {
+	r := &fakeRunner{fail: map[string]error{
+		"iptables-restore -w 5 --noflush": errors.New("bad rule"),
+	}}
+	if err := Apply(r, Config{Enabled: true}, nil); err == nil {
+		t.Fatal("Apply = nil, want the restore error")
+	}
+	if got := len(r.restores("iptables-restore")); got != 1 {
+		t.Errorf("iptables-restore ran %d times, want 1", got)
 	}
 }
 
