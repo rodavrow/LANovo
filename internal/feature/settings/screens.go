@@ -11,7 +11,6 @@ import (
 	sharedshell "github.com/ygelfand/libcountertop/pkg/display/shell"
 	"github.com/ygelfand/libcountertop/pkg/display/streamhubapp"
 	"github.com/ygelfand/libcountertop/pkg/display/twitchapp"
-	sharedvisual "github.com/ygelfand/libcountertop/pkg/display/visual"
 	"github.com/ygelfand/libcountertop/pkg/say"
 
 	"github.com/ygelfand/LANovo/internal/board"
@@ -35,12 +34,10 @@ import (
 	"github.com/ygelfand/LANovo/internal/feature/streamhub"
 	"github.com/ygelfand/LANovo/internal/feature/triggers"
 	"github.com/ygelfand/LANovo/internal/feature/twitch"
-	"github.com/ygelfand/LANovo/internal/feature/visuals"
 	"github.com/ygelfand/LANovo/internal/feature/volume"
 	"github.com/ygelfand/LANovo/internal/feature/webapp"
 	"github.com/ygelfand/LANovo/internal/hardware/wifi"
 	"github.com/ygelfand/LANovo/internal/layout"
-	"github.com/ygelfand/LANovo/internal/ui/visual"
 )
 
 func root() *sharedshell.Page {
@@ -86,30 +83,6 @@ func sensorsPage() *sharedshell.Page {
 		sensors.Table,
 		func() config.Presence { return config.Get().Presence },
 		sensors.SetPresence,
-	)
-}
-
-func visualPage() *sharedshell.Page {
-	return visualPicker(say.T("debug.visuals"), "", nil, nil, func(k sharedvisual.Kind) {
-		visuals.Get().SetKind(k)
-		shell.Get().Push(visuals.Get().View())
-	})
-}
-
-func visualPicker(
-	title, empty string,
-	none func(),
-	chosen func() string,
-	pick func(sharedvisual.Kind),
-) *sharedshell.Page {
-	return sharedsettings.VisualPicker(
-		title,
-		empty,
-		none,
-		chosen,
-		pick,
-		visual.Thumbs().Fit,
-		previewKit(),
 	)
 }
 

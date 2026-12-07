@@ -9,8 +9,8 @@ require (
 	github.com/charmbracelet/colorprofile v0.4.3
 	github.com/go-gui-org/go-gui v0.100.0
 	github.com/spf13/cobra v1.10.2
-	github.com/ygelfand/go-esphome-device v0.0.22
-	github.com/ygelfand/libcountertop v0.1.1-0.20261202025046-6be82ea620ca
+	github.com/ygelfand/go-esphome-device v0.0.23
+	github.com/ygelfand/libcountertop v0.1.1-0.20261206220956-6dd38d4fbf14
 	golang.org/x/exp/shiny v0.0.0-20260908205506-85c1c2202aba
 )
 
@@ -131,4 +131,4 @@ require (
 	rsc.io/qr v0.2.0 // indirect
 )
 
-replace github.com/ygelfand/libcountertop => github.com/rodavrow/libcountertop v0.0.0-20261204165035-b116339ca4b0
+replace github.com/ygelfand/libcountertop => github.com/rodavrow/libcountertop v0.0.0-20261207174654-5534f17dcea4
