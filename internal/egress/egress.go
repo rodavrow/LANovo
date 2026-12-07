@@ -13,6 +13,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log/slog"
 	"net"
 	"net/netip"
 	"os"
@@ -236,13 +237,32 @@ func apply(r Runner, c Config, f Family, own []netip.Prefix) error {
 		}
 		return nil
 	}
-	if err := r.Run(f.iptables()+"-restore", Rules(c, f, own), "-w", "5", "--noflush"); err != nil {
+	if err := load(r, c, f, own); err != nil {
 		return err
 	}
 	if hooked {
 		return nil
 	}
 	return r.Run(f.iptables(), "", "-w", "-I", "OUTPUT", "1", "-j", Chain)
+}
+
+// load restores the chain for one family. A kernel built without the LOG target (the Smart
+// Clock's) refuses the whole restore over the log rule, which would leave the display open, so a
+// failed load with logging on is tried once more without it.
+func load(r Runner, c Config, f Family, own []netip.Prefix) error {
+	restore := f.iptables() + "-restore"
+	err := r.Run(restore, Rules(c, f, own), "-w", "5", "--noflush")
+	if err == nil || c.LogPerMinute == 0 {
+		return err
+	}
+	quiet := c
+	quiet.LogPerMinute = 0
+	if retry := r.Run(restore, Rules(quiet, f, own), "-w", "5", "--noflush"); retry != nil {
+		return errors.Join(err, fmt.Errorf("and without logging: %w", retry))
+	}
+	slog.Warn("egress: loaded the block without its log rule; the kernel refused it",
+		"family", f.iptables(), "err", err)
+	return nil
 }
 
 // netd declares OUTPUT afresh when it sets up its own chains, which drops any hook put there
