@@ -5,7 +5,6 @@ import (
 	"time"
 
 	"github.com/ygelfand/libcountertop/pkg/assistant/turn"
-	"github.com/ygelfand/libcountertop/pkg/audio/sound"
 	sharedwake "github.com/ygelfand/libcountertop/pkg/inference/wake"
 	"github.com/ygelfand/libcountertop/pkg/inference/wakeslots"
 	"github.com/ygelfand/libcountertop/pkg/settings/schema"
@@ -64,15 +63,15 @@ func dependencies() turn.Dependencies {
 		Source: voiceMic{
 			mic.Get(),
 		},
-		Speaker:      voiceSpeaker{speaker.Get()},
-		Sound:        voiceSound{speaker.Sound()},
-		Player:       media.Get(),
-		Log:          activity.Get(),
-		Recorder:     recording.Get(),
-		Models:       func() []sharedwake.Model { return wake.Lib().Ours() },
-		HardwareTail: sound.HardwareTail,
-		Failure:      feedback.Failure,
-		Cancelled:    feedback.Canceled,
+		Speaker:   voiceSpeaker{speaker.Get()},
+		Sound:     voiceSound{speaker.Sound()},
+		Player:    media.Get(),
+		Log:       activity.Get(),
+		Recorder:  recording.Get(),
+		Models:    func() []sharedwake.Model { return wake.Lib().Ours() },
+		Latency:   speaker.Get().Latency,
+		Failure:   feedback.Failure,
+		Cancelled: feedback.Canceled,
 		Words: turn.Words{
 			Settings: config.WakeSection,
 			Speaker:  speaker.Sound(),
