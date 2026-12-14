@@ -64,7 +64,7 @@ func (c *Control) tree() *cobra.Command {
 	t.Top(radios()...)
 	t.Top(homeAssistant()...)
 	t.Top(calling()...)
-	t.Top(castcmd.Command(chromecast.Page))
+	t.Top(castcmd.Command(chromecast.Page, func() castcmd.Groups { return chromecast.Get() }))
 	t.Top(doorbellcmd.Command(doorbell.Get))
 	t.Top(homealarmcmd.Command(homealarm.Get, homealarm.Shown))
 	t.Top(thermostatcmd.Command(thermostat.Get, thermostat.Shown))
@@ -130,6 +130,7 @@ func showing() []*cobra.Command {
 		screencmd.Warning(nws.Get),
 		screencmd.Wallpaper(poster.Get),
 		screencmd.Reload(lovelace.Get),
+		screencmd.Dashboard(lovelace.Get),
 		screencmd.App(func() []sharedapps.App { return apps.Get().List() }),
 		says(&cobra.Command{
 			Use:   "stack",

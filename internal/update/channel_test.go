@@ -6,9 +6,9 @@ import (
 )
 
 func TestStableManifestComesFromTheRepoTheBuildNames(t *testing.T) {
-	was := repo
-	t.Cleanup(func() { repo = was })
-	repo = "https://github.com/someone/fork"
+	was := Official
+	t.Cleanup(func() { Official = was })
+	Official = "https://github.com/someone/fork"
 
 	got, err := Stable.Manifest(context.Background())
 	if err != nil {
@@ -21,7 +21,7 @@ func TestStableManifestComesFromTheRepoTheBuildNames(t *testing.T) {
 }
 
 func TestABuildThatNamesNoRepoFollowsUpstream(t *testing.T) {
-	if want := "https://github.com/ygelfand/LANovo"; repo != want {
-		t.Errorf("updates default to %s, want %s", repo, want)
+	if want := "https://github.com/ygelfand/LANovo"; Official != want {
+		t.Errorf("updates default to %s, want %s", Official, want)
 	}
 }

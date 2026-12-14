@@ -4,7 +4,7 @@
 <a href="https://github.com/ygelfand/LANovo/releases"><img src="https://img.shields.io/github/downloads/ygelfand/LANovo/total?style=for-the-badge&label=Downloads&color=e8604c" alt="Downloads"></a>
 <a href="https://github.com/ygelfand/LANovo/releases/latest"><img src="https://shields.io/github/v/release/ygelfand/LANovo?style=for-the-badge&color=5da3a6" alt="Version"></a>
 <a href="https://buymeacoffee.com/ygelfand"><img src="https://img.shields.io/badge/Buy_me_a_coffee-ffdd00?style=for-the-badge&logo=buymeacoffee&logoColor=000" alt="Buy me a coffee"></a>
-<a href="https://discord.gg/efWnv89pg2"><img src="https://img.shields.io/badge/Join_the_community-5865f2?style=for-the-badge&logo=discord&logoColor=fff" alt="Join the community on Discord"></a>
+<a href="https://discord.gg/efWnv89pg2"><img src="https://img.shields.io/discord/1558296703294115912?style=for-the-badge&logo=discord&logoColor=fff&label=Discord&color=5865f2" alt="Join the community on Discord"></a>
 <a href="https://www.lanovo.link"><img src="https://img.shields.io/badge/Docs-www.lanovo.link-2f8cff?style=for-the-badge" alt="Documentation"></a>
 
 An open-source replacement for Google Assistant on Lenovo Smart Displays, JBL Link View and
@@ -39,6 +39,7 @@ through the ESPHome native API.
 | JBL Link View            | opal      | Android Things 8.x | Supported |
 | Lenovo ThinkSmart View   | penghu    | Android 8.x        | Supported |
 | Lenovo Smart Clock Gen 1 | cube      | Android Things 8.x | Supported |
+| Lenovo Smart Clock 2     | helios    | Android 10         | Supported |
 
 ## Additional devices supported by our sister project [EchoLocal](https://github.com/ygelfand/echolocal)
 
@@ -179,7 +180,9 @@ LANovo's boot image; see [ThinkSmart View](https://www.lanovo.link/start/before/
 community on [Discord](https://discord.gg/efWnv89pg2) for help. The Smart Clock is unlocked with its
 [XDA guide](https://xdaforums.com/t/lenovo-smart-clock-bootloader-avb-unlock-firmware-region-changer-kernel-source.4130295/)
 and installed from fastboot with `lanovo install --board cube`; see
-[Smart Clock](https://www.lanovo.link/start/before/#smart-clock).
+[Smart Clock](https://www.lanovo.link/start/before/#smart-clock). The Smart Clock 2 is unlocked with
+mtkclient and installed the same way with `--board helios`; see
+[Smart Clock 2](https://www.lanovo.link/start/before/#smart-clock-2).
 
 Then download `lanovo` from the [releases page](https://github.com/ygelfand/LANovo/releases):
 
