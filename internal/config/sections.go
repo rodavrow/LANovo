@@ -52,7 +52,6 @@ var (
 	PlexSection            = sections.Plex
 	JellyfinSection        = sections.Jellyfin
 	TwitchSection          = sections.Twitch
-	WebAppSection          = sections.WebApp
 	StreamHubSection       = sections.StreamHub
 	IPTVSection            = sections.IPTV
 

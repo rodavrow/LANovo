@@ -37,7 +37,6 @@ import (
 	"github.com/ygelfand/LANovo/internal/feature/triggers"
 	"github.com/ygelfand/LANovo/internal/feature/twitch"
 	"github.com/ygelfand/LANovo/internal/feature/volume"
-	"github.com/ygelfand/LANovo/internal/feature/webapp"
 	"github.com/ygelfand/LANovo/internal/hardware/wifi"
 	"github.com/ygelfand/LANovo/internal/layout"
 )
@@ -179,10 +178,6 @@ func featuresPage() *sharedshell.Page {
 				Page: func() sharedshell.View {
 					return jellyfinapp.SettingsPage(jellyfin.Get(), shell.Get())
 				},
-			},
-			{
-				Key:  "features.webapp",
-				Page: func() sharedshell.View { return webapp.Get().Page() },
 			},
 			{
 				Key: "features.streamhub",

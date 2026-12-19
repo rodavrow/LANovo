@@ -106,7 +106,6 @@ import (
 	"github.com/ygelfand/LANovo/internal/feature/volume"
 	"github.com/ygelfand/LANovo/internal/feature/weather"
 	"github.com/ygelfand/LANovo/internal/feature/web"
-	featurewebapp "github.com/ygelfand/LANovo/internal/feature/webapp"
 	"github.com/ygelfand/LANovo/internal/hardware/display"
 	hwtouch "github.com/ygelfand/LANovo/internal/hardware/touch"
 	wakelib "github.com/ygelfand/LANovo/internal/lib/wake"
@@ -250,7 +249,6 @@ var Get = sync.OnceValue(func() *screens.App {
 		Redraw: func() { featureshell.Get().Redraw() },
 	})
 	apps.Get().Add(twitchApp.App())
-	apps.Get().Add(featurewebapp.Get().App())
 	streamHubApp := streamhubapp.New(streamhubapp.Options{
 		UI:        look,
 		Shell:     featureshell.Get(),
@@ -439,7 +437,6 @@ var Get = sync.OnceValue(func() *screens.App {
 			movies.Screen,
 			jellyfinApp.Screen,
 			twitchApp.Screen,
-			featurewebapp.Get().Screen,
 			streamHubApp.Screen,
 			iptvApp.Screen,
 			yt.Screen,
