@@ -4,6 +4,7 @@ import (
 	gogui "github.com/go-gui-org/go-gui/gui"
 
 	sharedvolume "github.com/ygelfand/libcountertop/pkg/audio/volume"
+	"github.com/ygelfand/libcountertop/pkg/display/iptvapp"
 	"github.com/ygelfand/libcountertop/pkg/display/jellyfinapp"
 	"github.com/ygelfand/libcountertop/pkg/display/plexapp"
 	sharedrecipes "github.com/ygelfand/libcountertop/pkg/display/recipes"
@@ -24,6 +25,7 @@ import (
 	"github.com/ygelfand/LANovo/internal/feature/frontend"
 	"github.com/ygelfand/LANovo/internal/feature/homeassistant"
 	"github.com/ygelfand/LANovo/internal/feature/homecontrol"
+	"github.com/ygelfand/LANovo/internal/feature/iptv"
 	"github.com/ygelfand/LANovo/internal/feature/jellyfin"
 	"github.com/ygelfand/LANovo/internal/feature/network"
 	"github.com/ygelfand/LANovo/internal/feature/plex"
@@ -187,6 +189,10 @@ func featuresPage() *sharedshell.Page {
 				Page: func() sharedshell.View {
 					return streamhubapp.SettingsPage(streamhub.Get())
 				},
+			},
+			{
+				Key:  "features.iptv",
+				Page: func() sharedshell.View { return iptvapp.SettingsPage(iptv.Get()) },
 			},
 		}
 	}, shell.Get().Push)

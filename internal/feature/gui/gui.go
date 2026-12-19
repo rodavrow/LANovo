@@ -17,6 +17,7 @@ import (
 	"github.com/ygelfand/libcountertop/pkg/display/dawnview"
 	"github.com/ygelfand/libcountertop/pkg/display/doorbellview"
 	"github.com/ygelfand/libcountertop/pkg/display/homealarmview"
+	"github.com/ygelfand/libcountertop/pkg/display/iptvapp"
 	"github.com/ygelfand/libcountertop/pkg/display/jellyfinapp"
 	"github.com/ygelfand/libcountertop/pkg/display/mirror"
 	"github.com/ygelfand/libcountertop/pkg/display/musicapp"
@@ -72,6 +73,7 @@ import (
 	"github.com/ygelfand/LANovo/internal/feature/homeassistant"
 	"github.com/ygelfand/LANovo/internal/feature/homecontrol"
 	"github.com/ygelfand/LANovo/internal/feature/idle"
+	featureiptv "github.com/ygelfand/LANovo/internal/feature/iptv"
 	featurejellyfin "github.com/ygelfand/LANovo/internal/feature/jellyfin"
 	"github.com/ygelfand/LANovo/internal/feature/lock"
 	"github.com/ygelfand/LANovo/internal/feature/lovelace"
@@ -146,9 +148,6 @@ var Get = sync.OnceValue(func() *screens.App {
 	for _, a := range homecontrol.Get().Apps() {
 		apps.Get().Add(a)
 	}
-	for _, a := range dashboards.Get().Apps() {
-		apps.Get().Add(a)
-	}
 	var mirrors []func(shell.View) *screens.Screen
 	if board.Current().CameraWidth > 0 {
 		m := mirror.New(
@@ -207,6 +206,7 @@ var Get = sync.OnceValue(func() *screens.App {
 		Client: fetch.Client(musicapp.FetchTime),
 		Gate:   func(w *gogui.Window) gogui.View { return app.Gate(w) },
 		Redraw: func() { featureshell.Get().Redraw() },
+		Player: media.Card(),
 	})
 	apps.Get().Add(music.App())
 	tv := tvapp.New(tvapp.Options{
@@ -259,6 +259,14 @@ var Get = sync.OnceValue(func() *screens.App {
 		Redraw:    func() { featureshell.Get().Redraw() },
 	})
 	apps.Get().Add(streamHubApp.App())
+	iptvApp := iptvapp.New(iptvapp.Options{
+		UI:      look,
+		Shell:   featureshell.Get(),
+		IPTV:    featureiptv.Get(),
+		Clock24: func() bool { return config.Get().Screen.Hours == schema.TwentyFourHour },
+		Redraw:  func() { featureshell.Get().Redraw() },
+	})
+	apps.Get().Add(iptvApp.App())
 	yt := youTube(look)
 	apps.Get().Add(yt.App())
 	sky := radarview.New(radarview.Options{
@@ -376,6 +384,7 @@ var Get = sync.OnceValue(func() *screens.App {
 		YouTubeTVPage:   func() shell.View { return tv.Page() },
 		Player:          media.Get(),
 		PlayerPage:      media.Page,
+		Music:           music.OpenHere,
 		BluetoothSources: func() shell.View {
 			return sharedsettings.BluetoothSourcesPage(a2dp.Get(), featureshell.Get())
 		},
@@ -432,6 +441,7 @@ var Get = sync.OnceValue(func() *screens.App {
 			twitchApp.Screen,
 			featurewebapp.Get().Screen,
 			streamHubApp.Screen,
+			iptvApp.Screen,
 			yt.Screen,
 			sky.Screen,
 			cameras.Get().Screen,
